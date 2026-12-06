@@ -132,7 +132,7 @@ export function rankCards(cards, input) {
                 score += Math.round(domCoverage * 14 + intlCoverage * 21);
             }
             else {
-                score += Math.round(domCoverage * 25 + intlCoverage * 10);
+                score += Math.round(domCoverage * 30 + intlCoverage * 5);
             }
             // Penalize cards whose lounge rule is locked out by the user's monthly spend
             if ((card.domesticLoungesYr > 0 || card.intlLoungesYr > 0) &&
