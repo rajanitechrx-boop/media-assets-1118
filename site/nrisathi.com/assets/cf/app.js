@@ -15,6 +15,8 @@ const GRAD = {
   "yes-uni-nxtwave": ["#6d28d9", "#581c87", "#020617"],
   "au-zenith-plus": ["#1e293b", "#18181b", "#022c22"],
   "bobcard-etihad-premium": ["#b45309", "#713f12", "#020617"],
+  "idfc-first-ashva": ["#7c2d12", "#431407", "#020617"],
+  "hdfc-regalia-gold": ["#1e3a8a", "#172554", "#020617"],
 };
 
 export function h(tag, attrs, ...kids) {
@@ -30,6 +32,27 @@ export function h(tag, attrs, ...kids) {
     e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   }
   return e;
+}
+
+
+const THEMES = [["navy", "Navy and amber"], ["indigo", "Indigo and lime"], ["lavender", "Lavender and lime"]];
+export function currentTheme() {
+  const q = new URLSearchParams(location.search).get("theme");
+  let t = THEMES.some((x) => x[0] === q) ? q : null;
+  try { if (t) sessionStorage.setItem("nrs_theme", t); else t = sessionStorage.getItem("nrs_theme"); } catch (e) {}
+  return THEMES.some((x) => x[0] === t) ? t : "navy";
+}
+export function mountThemes() {
+  const nav = document.querySelector("header .nav");
+  if (!nav || nav.querySelector(".themes")) return;
+  const wrap = h("div", { class: "themes", role: "group", "aria-label": "Colour theme" });
+  const paint = () => {
+    const t = currentTheme();
+    document.documentElement.setAttribute("data-theme", t);
+    [...wrap.children].forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+  };
+  THEMES.forEach(([k, label]) => wrap.append(h("button", { type: "button", "data-t": k, title: label, "aria-label": label, onclick: () => { try { sessionStorage.setItem("nrs_theme", k); } catch (e) {} const u = new URL(location.href); u.searchParams.set("theme", k); history.replaceState(null, "", u); paint(); } })));
+  nav.append(wrap); paint();
 }
 
 export function utm() {
@@ -108,7 +131,7 @@ function resultView(ranked, input, onReset) {
         h("h2", { style: "margin-top:8px" }, "Your best card: " + c.name),
         h("p", { class: "sub" }, `${feeText(c)}. ${loungeText(c)}.`),
         math,
-        h("h3", { style: "margin-top:18px;color:#0b1f3a" }, "Why this fits you"),
+        h("h3", { style: "margin-top:18px;color:var(--head)" }, "Why this fits you"),
         h("ul", { class: "why" }, best.whyItFits.map((w) => h("li", {}, w))),
         h("div", { class: "catch" }, h("h3", {}, "The catch (read before applying)"),
           h("ul", {}, best.personalizedCatches.map((w) => h("li", {}, w)))),
@@ -140,6 +163,7 @@ const PROFILES = [
 ];
 
 export function mountQuiz(root) {
+  mountThemes();
   utm();
   const s = { step: 1, input: { primaryGoal: null, travelFrequency: null, monthlySpendBand: "15k_to_35k", feePreference: "ltf_only", applicantProfile: "resident_good_cibil", annualIntlSpend: 150000 } };
   const u = utm();
@@ -192,22 +216,28 @@ export function mountQuiz(root) {
 }
 
 export function mountDirectory(root, countEl) {
+  mountThemes();
   utm();
   const FILTERS = [
     ["all", "All cards", () => true],
-    ["ltf", "Lifetime free", (c) => c.annualFee === 0],
+    ["lifetime-free", "Lifetime free", (c) => c.annualFee === 0],
+    ["zero-forex", "Zero forex", (c) => c.forexMarkupPct === 0],
+    ["low-forex", "Forex 2% or less", (c) => c.forexMarkupPct <= 2],
     ["nri", "NRI friendly", (c) => c.nriEligible],
-    ["fd", "FD-backed", (c) => c.cardType === "fd_backed"],
-    ["intl", "International lounges", (c) => c.intlLoungesYr > 0],
-    ["dom", "Domestic lounges", (c) => c.domesticLoungesYr > 0],
-    ["prem", "Premium (₹3,500+ fee)", (c) => c.annualFee > 3500],
+    ["fd-backed", "FD-backed", (c) => c.cardType === "fd_backed"],
+    ["intl-lounge", "International lounges", (c) => c.intlLoungesYr > 0],
+    ["domestic-lounge", "Domestic lounges", (c) => c.domesticLoungesYr > 0],
+    ["railway-lounge", "Railway lounges", (c) => c.railwayLoungesYr > 0],
+    ["premium", "Premium (₹3,500+ fee)", (c) => c.annualFee > 3500],
   ];
-  let cur = "all";
+  const fromHash = () => { const k = location.hash.slice(1); return FILTERS.some((f) => f[0] === k) ? k : "all"; };
+  let cur = fromHash();
+  window.addEventListener("hashchange", () => { cur = fromHash(); render(); });
   const bar = h("div", { class: "filters" });
   const grid = h("div", { class: "cg" });
   root.append(bar, grid);
   function render() {
-    bar.replaceChildren(...FILTERS.map(([k, t]) => h("button", { class: "f" + (cur === k ? " on" : ""), onclick: () => { cur = k; render(); } }, t)));
+    bar.replaceChildren(...FILTERS.map(([k, t]) => h("button", { class: "f" + (cur === k ? " on" : ""), onclick: () => { cur = k; history.replaceState(null, "", k === "all" ? location.pathname + location.search : "#" + k); render(); } }, t)));
     const f = FILTERS.find((x) => x[0] === cur)[2];
     const list = VERIFIED_CARDS.filter(f);
     if (countEl) countEl.textContent = `${list.length} of ${VERIFIED_CARDS.length} cards`;

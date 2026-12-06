@@ -43,7 +43,7 @@ export function computeValueBreakdown(card, input) {
         ? Math.min(neededDom, card.domesticLoungesYr)
         : 0;
     // Note: ixigo AU's 1 international Priority Pass visit is not blocked by domestic quarterly spend
-    const usableIntl = card.slug === "ixigo-au-visa"
+    const usableIntl = card.slug === "ixigo-au-visa" || card.loungeGateDomesticOnly
         ? Math.min(neededIntl, card.intlLoungesYr)
         : loungeUnlockedByUserSpend
             ? Math.min(neededIntl, card.intlLoungesYr)
