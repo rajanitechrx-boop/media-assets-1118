@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Stock Brokerage Calculator for India | NRI Sathi</title>
+<meta name="description" content="Free calculator for the real cost of buying and selling US stocks from India: brokerage, GST, regulatory fees, forex markup and TCS under LRS. Compare Zerodha, Groww and Upstox.">
+<style>
+:root{--navy:#0b1f3a;--navy2:#13294b;--amber:#f5a623;--cream:#fbf6ea;--ink:#16243a;--mute:#5b6b82;--line:#dfe6f1;--good:#13795b;--bad:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f3f6fb;line-height:1.55}
+a{color:#1b4fa0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:var(--navy);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none}.logo span{color:var(--amber)}
+header nav a{color:#d7e0ee;text-decoration:none;margin-left:18px;font-size:15px}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:38px 0 46px}
+.hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;max-width:780px}
+.hero p{margin-top:12px;color:#cfd9e8;max-width:700px}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:-26px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(11,31,58,.05)}
+.card h2{font-size:18px;color:var(--navy);margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:13px;font-weight:600;color:#33445e;margin:10px 0 4px}
+input,select{width:100%;padding:10px 11px;border:1px solid #c9d4e5;border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+.hint{font-size:12px;color:var(--mute);margin-top:3px}
+details{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+.big{border-radius:12px;padding:16px;margin-bottom:14px}
+.big small{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.big strong{font-size:30px;line-height:1.2}
+.pos{background:#e8f6f0}.pos strong{color:var(--good)}
+.neg{background:#fdecea}.neg strong{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:#33445e;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+tr.tot td{font-weight:700;border-top:2px solid var(--navy)}
+.tablewrap{overflow-x:auto}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px}
+button.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.note{font-size:13px;color:#4a5b75;background:var(--cream);border:1px solid #efe5c9;border-radius:10px;padding:10px 12px;margin-top:12px}
+section.article{margin-top:22px}
+section.article h2{font-size:22px;color:var(--navy);margin-bottom:8px}
+section.article h3{font-size:16px;color:var(--navy);margin:14px 0 4px}
+section.article p,section.article li{color:#34455f;font-size:15px}
+section.article ul{margin-left:20px}
+.cmp td.best{background:#e8f6f0;font-weight:700}
+footer{background:#07152a;color:#9fb0c8;font-size:13px;padding:26px 0;margin-top:30px}
+footer a{color:#cfd9e8}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="/">NRI <span>Sathi</span></a><nav><a href="/">Home</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+<h1>US stock brokerage calculator for India</h1>
+<p>See the full cost of buying and selling US stocks from India: brokerage, GST, regulatory fees, the forex markup and TCS. Compare Zerodha, Groww and Upstox side by side.</p>
+</div></div>
+
+<main class="wrap">
+<div class="grid">
+<div class="card">
+<h2>Your trade</h2>
+<label for="plan">Fee plan</label>
+<select id="plan">
+<option value="zerodha">Zerodha (0.1%, min $0.01, max $10)</option>
+<option value="groww">Groww (0.1%, min $1, no cap)</option>
+<option value="upstox">Upstox (0.1%, min $1, no cap)</option>
+<option value="custom">Custom</option>
+</select>
+<div id="customBox" style="display:none">
+<div class="row3">
+<div><label for="cRate">Brokerage %</label><input id="cRate" type="number" step="0.01" value="0.25"></div>
+<div><label for="cMin">Min per order ($)</label><input id="cMin" type="number" step="0.01" value="0"></div>
+<div><label for="cMax">Max per order ($)</label><input id="cMax" type="number" step="0.01" placeholder="no cap"></div>
+</div>
+</div>
+<div class="row">
+<div><label for="bp">Buy price ($)</label><input id="bp" type="number" step="0.01" value="200"></div>
+<div><label for="sp">Sell price ($)</label><input id="sp" type="number" step="0.01" value="220"></div>
+</div>
+<div class="row">
+<div><label for="qty">Quantity (fractions allowed)</label><input id="qty" type="number" step="0.0001" value="10"></div>
+<div><label for="sd">Sell date</label><input id="sd" type="date"></div>
+</div>
+
+<h2 style="margin-top:18px">Rupee side</h2>
+<div class="row">
+<div><label for="fxb">USD/INR when you send money (₹)</label><input id="fxb" type="number" step="0.01" value="93"></div>
+<div><label for="fxs">USD/INR when you bring money back (₹)</label><input id="fxs" type="number" step="0.01" value="93"></div>
+</div>
+<div class="hint">Use today's RBI/FBIL reference rate, then add your bank's markup below. Rates here are examples, not live.</div>
+<div class="row">
+<div><label for="mkb">Bank markup when sending (%)</label><input id="mkb" type="number" step="0.01" value="0.5"></div>
+<div><label for="mks">Bank markup when bringing back (%)</label><input id="mks" type="number" step="0.01" value="0.5"></div>
+</div>
+<div class="hint">Zerodha has stated a 0.5% bank markup over the RBI reference rate; other banks differ. Enter your bank's actual figure.</div>
+<div class="row">
+<div><label for="prior">Already sent abroad this financial year (₹)</label><input id="prior" type="number" step="1000" value="0"></div>
+<div><label for="bfee">Bank transfer fee, flat (₹)</label><input id="bfee" type="number" step="1" value="0"></div>
+</div>
+
+<details>
+<summary>Advanced: statutory and regulatory rates</summary>
+<div class="row3">
+<div><label for="gst">GST on brokerage (%)</label><input id="gst" type="number" step="0.1" value="18"></div>
+<div><label for="ifsca">IFSCA turnover fee (%)</label><input id="ifsca" type="number" step="0.001" value="0.005"></div>
+<div><label for="tcsr">TCS rate above ₹10 lakh (%)</label><input id="tcsr" type="number" step="0.1" value="20"></div>
+</div>
+<div class="row3">
+<div><label for="sec">SEC fee on sells (%)</label><input id="sec" type="number" step="0.00001" value="0.00206"></div>
+<div><label for="finra">FINRA fee on sells (%)</label><input id="finra" type="number" step="0.0001" value="0.0195"></div>
+<div><label for="thr">TCS-free limit (₹)</label><input id="thr" type="number" step="10000" value="1000000"></div>
+</div>
+<div class="hint">The SEC fee is zero before 4 Apr 2026. The FINRA fee is paused from 1 Oct to 31 Dec 2026, based on the sell date above.</div>
+</details>
+</div>
+
+<div class="card">
+<div id="headline" class="big pos"><small>Net result after all costs, before income tax</small><strong id="netInr">-</strong><div id="netUsd" class="hint"></div></div>
+<div class="row">
+<div class="big" style="background:#f3f6fb;margin:0"><small>Total fees (USD)</small><strong style="font-size:22px" id="feesUsd">-</strong></div>
+<div class="big" style="background:#f3f6fb;margin:0"><small>Break-even sell price</small><strong style="font-size:22px" id="be">-</strong></div>
+</div>
+<h2 style="margin-top:16px">Charges, itemised</h2>
+<div class="tablewrap"><table id="items"></table></div>
+<h2 style="margin-top:16px">Rupee view</h2>
+<div class="tablewrap"><table id="inr"></table></div>
+<div class="note">TCS is tax paid in advance, not a cost. It can be adjusted against your income tax or claimed as a refund when you file your return. It still has to be paid up front, so it is counted in the cash you need.</div>
+<div class="btns"><button id="csv">Download CSV</button><button class="alt" id="share">Copy share link</button><span id="msg" class="hint" style="align-self:center"></span></div>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h2>Same trade, all plans</h2>
+<div class="tablewrap"><table class="cmp" id="cmp"></table></div>
+<div class="hint">The cheapest plan for your trade is highlighted. The forex markup is the same in every column, so the difference comes only from brokerage and fees.</div>
+</div>
+
+<section class="article card" style="margin-top:18px">
+<h2>How the calculator works</h2>
+<h3>1. Brokerage and GST</h3>
+<p>Each executed order pays brokerage of 0.1% of its value. Zerodha applies a minimum of $0.01 and a maximum of $10 per order. Groww and Upstox apply a minimum of $1 per order and no cap. GST of 18% is added on the brokerage only.</p>
+<h3>2. Regulatory fees</h3>
+<p>An IFSCA turnover fee applies on trade value. The SEC fee and the FINRA trading fee apply on sells only. The SEC fee rate is $20.60 per million dollars of sales from 4 Apr 2026. The FINRA fee is paused from 1 Oct to 31 Dec 2026.</p>
+<h3>3. Forex markup</h3>
+<p>Your bank converts rupees to dollars at a rate above the RBI reference rate, and converts back at a rate below it. This markup is often the biggest cost on small trades, so enter your bank's actual number.</p>
+<h3>4. TCS under LRS</h3>
+<p>Money sent abroad to buy US stocks is under the Liberalised Remittance Scheme. TCS is nil up to ₹10 lakh in a financial year and 20% on the amount above that. The calculator uses what you have already sent this year to work out how much of this trade falls above the limit.</p>
+<h3>5. Break-even price</h3>
+<p>The break-even sell price is the lowest price at which your net result in rupees is zero after all fees and the round trip through the bank. It is found by testing sell prices until the result crosses zero.</p>
+
+<h3>Why a dollar profit can become a rupee loss</h3>
+<p>Say a stock rises 1% but the bank markup costs 0.5% each way. After brokerage, GST and fees, the gain can be close to zero or negative. Small price moves do not cover the full round-trip cost, which is why the break-even price is usually higher than your buy price.</p>
+
+<h2 style="margin-top:20px">Common questions</h2>
+<h3>Is TCS a cost?</h3><p>No. It is advance tax. You can adjust it against your tax liability or claim a refund, but you must pay it when you send the money.</p>
+<h3>Does this include income tax on gains?</h3><p>No. Capital gains tax, US dividend withholding and the reporting you need to do in your Indian return are not included.</p>
+<h3>Are prices and exchange rates live?</h3><p>No. You type the prices and rates, so the result matches your own trade.</p>
+<h3>Why might my broker statement differ?</h3><p>Brokers round fees per order, charge on the exact executed quantity and change prices from time to time. Use the advanced fields to match your statement.</p>
+<h3>Which platform is cheapest?</h3><p>It depends on the order size. Zerodha's cap helps large orders. Groww's and Upstox's $1 minimum hurts very small orders. The comparison table shows it for your trade.</p>
+
+<h2 style="margin-top:20px">What is not included</h2>
+<p>Live prices and rates, income tax, dividends and US withholding tax, corporate actions, margin, short selling, options, CAT fees, SIP charges, and any account or subscription fee. Each order is treated as one executed order; if your trade was filled in parts, each part pays its own minimum.</p>
+
+<h2 style="margin-top:20px">Fee sources (checked 6 Dec 2026)</h2>
+<ul>
+<li><a href="https://support.zerodha.com/category/trading-and-markets/general-kite/global-investing/articles/charges-for-us-investing" target="_blank" rel="noopener">Zerodha: charges for US investing</a></li>
+<li><a href="https://groww.in/pricing/us-stocks" target="_blank" rel="noopener">Groww: US stocks pricing</a></li>
+<li><a href="https://upstox.com/help-center/how-are-charges-calculated-on-us-stocks-264397/" target="_blank" rel="noopener">Upstox: how charges are calculated on US stocks</a></li>
+<li><a href="https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2" target="_blank" rel="noopener">SEC: Section 31 fee rate advisory, fiscal year 2026</a></li>
+<li>TCS on LRS: Section 394 of the Income-tax Act, 2025, as explained by banks such as <a href="https://www.rbl.bank.in/personal-banking/forex-services/tax-collected-at-source" target="_blank" rel="noopener">RBL Bank</a></li>
+</ul>
+<p class="hint" style="margin-top:8px">One difference to watch: Upstox's help centre states 0.1% with a $1 minimum, but its US stocks page headline showed 0.25%. Confirm the current rate in your Upstox app, or use the Custom plan.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>&copy; 2026 NRI Sathi. This is an independent calculator. It is not affiliated with any broker or bank.</p>
+<p style="margin-top:6px">General information only, not financial, tax or legal advice. Fees and rules change, so verify with your broker and bank before you trade. <a href="/">Back to NRI Sathi</a></p>
+</div></footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var PLANS={
+ zerodha:{name:'Zerodha',rate:0.1,min:0.01,max:10},
+ groww:{name:'Groww',rate:0.1,min:1,max:Infinity},
+ upstox:{name:'Upstox',rate:0.1,min:1,max:Infinity}
+};
+var ids=['plan','cRate','cMin','cMax','bp','sp','qty','sd','fxb','fxs','mkb','mks','prior','bfee','gst','ifsca','tcsr','sec','finra','thr'];
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:0}
+function r2(x){return Math.round(x*100)/100}
+function plan(key){
+ if(key==='custom'){var mx=parseFloat($('cMax').value);return{name:'Custom',rate:num('cRate'),min:num('cMin'),max:isFinite(mx)&&mx>0?mx:Infinity}}
+ return PLANS[key];
+}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function inp(){
+ return{bp:num('bp'),sp:num('sp'),qty:num('qty'),sd:$('sd').value||today(),
+ fxb:num('fxb'),fxs:num('fxs'),mkb:num('mkb')/100,mks:num('mks')/100,prior:num('prior'),bfee:num('bfee'),
+ gst:num('gst')/100,ifsca:num('ifsca')/100,tcsr:num('tcsr')/100,sec:num('sec')/100,finra:num('finra')/100,thr:num('thr')};
+}
+function brokerage(p,v){if(v<=0)return 0;return r2(Math.min(Math.max(v*p.rate/100,p.min),p.max))}
+function calc(p,x,sellPrice){
+ var sp=(sellPrice===undefined)?x.sp:sellPrice;
+ var bv=x.bp*x.qty, sv=sp*x.qty;
+ var bB=brokerage(p,bv), bG=r2(bB*x.gst), bI=bv>0?Math.max(0.01,r2(bv*x.ifsca)):0;
+ var sB=brokerage(p,sv), sG=r2(sB*x.gst), sI=sv>0?Math.max(0.01,r2(sv*x.ifsca)):0;
+ var secOn=x.sd>='2026-04-04';
+ var sS=(sv>0&&secOn)?Math.max(0.01,r2(sv*x.sec)):0;
+ var finraPaused=(x.sd>='2026-10-01'&&x.sd<='2026-12-31');
+ var sF=(sv>0&&!finraPaused)?Math.max(0.01,r2(sv*x.finra)):0;
+ var buyCash=bv+bB+bG+bI;
+ var sellFees=sB+sG+sI+sS+sF;
+ var sellNet=sv-sellFees;
+ var feesUsd=bB+bG+bI+sellFees;
+ var fxSend=x.fxb*(1+x.mkb), fxBack=x.fxs*(1-x.mks);
+ var inrOut=buyCash*fxSend+x.bfee;
+ var exAfter=Math.max(0,x.prior+inrOut-x.thr), exBefore=Math.max(0,x.prior-x.thr);
+ var tcs=x.tcsr*(exAfter-exBefore);
+ var inrIn=sellNet*fxBack;
+ var netInr=inrIn-inrOut;
+ var netUsd=sellNet-buyCash;
+ return{bv:bv,sv:sv,bB:bB,bG:bG,bI:bI,sB:sB,sG:sG,sI:sI,sS:sS,sF:sF,finraPaused:finraPaused,secOn:secOn,
+  buyCash:buyCash,sellNet:sellNet,feesUsd:feesUsd,fxSend:fxSend,fxBack:fxBack,inrOut:inrOut,tcs:tcs,
+  totalCashNeeded:inrOut+tcs,inrIn:inrIn,netInr:netInr,netUsd:netUsd,fxMarkupInr:buyCash*x.fxb*x.mkb+sellNet*x.fxs*x.mks};
+}
+function breakeven(p,x){
+ if(x.qty<=0||x.bp<=0)return null;
+ var lo=0,hi=x.bp*5+10,i;
+ for(i=0;i<70;i++){var mid=(lo+hi)/2;if(calc(p,x,mid).netInr>=0)hi=mid;else lo=mid}
+ return Math.ceil(hi*100)/100;
+}
+function usd(v){return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function inr(v){return (v<0?'-':'')+'₹'+Math.abs(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function tr(a,b,c,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+a+'</td><td>'+b+'</td>'+(c!==undefined?'<td>'+c+'</td>':'')+'</tr>'}
+var last=null;
+function render(){
+ var key=$('plan').value; $('customBox').style.display=(key==='custom')?'block':'none';
+ var p=plan(key), x=inp(), c=calc(p,x), be=breakeven(p,x);
+ last={p:p,x:x,c:c,be:be};
+ var h=$('headline'); h.className='big '+(c.netInr>=0?'pos':'neg');
+ $('netInr').textContent=inr(c.netInr);
+ $('netUsd').textContent='In dollars: '+usd(c.netUsd)+' (price gain '+usd((x.sp-x.bp)*x.qty)+' less fees)';
+ $('feesUsd').textContent=usd(c.feesUsd);
+ $('be').textContent=be===null?'-':usd(be);
+ $('items').innerHTML='<tr><th>Charge</th><th>Buy</th><th>Sell</th></tr>'+
+  tr('Brokerage ('+p.name+')',usd(c.bB),usd(c.sB))+
+  tr('GST on brokerage',usd(c.bG),usd(c.sG))+
+  tr('IFSCA turnover fee',usd(c.bI),usd(c.sI))+
+  tr('SEC fee'+(c.secOn?'':' (not yet in force)'),'-',usd(c.sS))+
+  tr('FINRA fee'+(c.finraPaused?' (paused)':''),'-',usd(c.sF))+
+  tr('Total fees',usd(c.bB+c.bG+c.bI),usd(c.sB+c.sG+c.sI+c.sS+c.sF),'tot');
+ $('inr').innerHTML=
+  tr('Cash for the buy (USD)',usd(c.buyCash))+
+  tr('Rupees leaving your bank',inr(c.inrOut))+
+  tr('TCS collected at source (advance tax)',inr(c.tcs))+
+  tr('Total cash needed',inr(c.totalCashNeeded),undefined,'tot')+
+  tr('USD received on sale',usd(c.sellNet))+
+  tr('Rupees received',inr(c.inrIn))+
+  tr('Forex markup paid, both ways (approx.)',inr(c.fxMarkupInr))+
+  tr('Net result in rupees',inr(c.netInr),undefined,'tot');
+ var keys=['zerodha','groww','upstox'], res=keys.map(function(k){var pp=PLANS[k];return{k:k,pp:pp,c:calc(pp,x),be:breakeven(pp,x)}});
+ var bestFees=Math.min.apply(null,res.map(function(r){return r.c.feesUsd}));
+ var html='<tr><th>Plan</th><th>Total fees</th><th>Net result (USD)</th><th>Net result (INR)</th><th>Break-even</th></tr>';
+ res.forEach(function(r){var b=(Math.abs(r.c.feesUsd-bestFees)<1e-9)?' class="best"':'';
+  html+='<tr><td>'+r.pp.name+'</td><td'+b+'>'+usd(r.c.feesUsd)+'</td><td>'+usd(r.c.netUsd)+'</td><td>'+inr(r.c.netInr)+'</td><td>'+(r.be===null?'-':usd(r.be))+'</td></tr>'});
+ $('cmp').innerHTML=html;
+}
+ids.forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render)});
+$('sd').value=today();
+// load from share link
+try{var q=new URLSearchParams(location.search);ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id)})}catch(e){}
+$('share').addEventListener('click',function(){
+ var q=new URLSearchParams();ids.forEach(function(id){q.set(id,$(id).value)});
+ var u=location.origin+location.pathname+'?'+q.toString();
+ var done=function(){$('msg').textContent='Link copied'};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){$('msg').textContent='Copy failed'})}else{$('msg').textContent='Copy not supported'}
+});
+$('csv').addEventListener('click',function(){
+ if(!last)return;var c=last.c,x=last.x,rows=[
+ ['Item','Value'],['Plan',last.p.name],['Buy price USD',x.bp],['Sell price USD',x.sp],['Quantity',x.qty],['Sell date',x.sd],
+ ['Brokerage buy USD',c.bB],['GST buy USD',c.bG],['IFSCA buy USD',c.bI],['Brokerage sell USD',c.sB],['GST sell USD',c.sG],['IFSCA sell USD',c.sI],['SEC fee USD',c.sS],['FINRA fee USD',c.sF],
+ ['Total fees USD',r2(c.feesUsd)],['Rupees leaving bank',r2(c.inrOut)],['TCS (advance tax)',r2(c.tcs)],['Rupees received',r2(c.inrIn)],['Net result INR',r2(c.netInr)],['Net result USD',r2(c.netUsd)],['Break-even sell price USD',last.be]];
+ var t=rows.map(function(r){return r.join(',')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='us-stock-cost-estimate.csv';document.body.appendChild(a);a.click();a.remove();
+});
+render();
+})();
+</script>
+</body>
+</html>
