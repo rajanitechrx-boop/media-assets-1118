@@ -1,0 +1,2 @@
+Edited photos of the page owner for sotechyy posts (10 Dec 2026). web/ = 1080x1350 retouched JPG; cutouts/ = transparent PNG (for split-photo covers). Use these only, never raw photos. Raw URL: https://raw.githubusercontent.com/rajanitechrx-boop/media-assets-1118/main/faces/web/<file>
+Best covers: 02 black, 07 blue, 08 bindi, 38 green, 54 and 57 pink floral, 65 floral, 84 black embroidered; waist-up: 48 orange, 03 pink dress, 50 namaste.
