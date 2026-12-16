@@ -14,3 +14,12 @@
 - Format: black bold cover, rupee number, one objection per slide ("lekin..."), rhyming Hindi punchline, end with "1 ya 2 likho".
 - Safety: name the trend in text only. No real celebrity/politician faces (no AI likeness of SRK, Modi, Trump) and no show/film stills or posters (copyright, impersonation, IG strikes).
 - Trend window is 2-3 days, so trends check runs daily.
+
+## Update 16 Dec 05:05 MYT: character look (her ask)
+- She wants trend characters in an illustrated/anime-style look, very close in feel to the show (like the moneyvsme Panchayat carousel): same colour palette, costumes, setting, props, mood, role types (pradhan ji, sachiv ji type), so viewers instantly connect it to the trend.
+- Limit: faces are our own drawn characters, not a copy of the real actors' faces; no film stills. Trend named in text.
+
+## Update 17 Dec 07:17 MYT (her words): weekday mix
+- Weekdays: of the 5 posts, minimum 2 have Rajni's real photo (personal / family story style).
+- The other 3: trend posts for virality: TV series characters, new movie characters, whatever is trending or famous that week, with strong design elements.
+- Safety rules above still hold: our own look-alike drawn characters, trend named in text, no real actor faces or film stills.
