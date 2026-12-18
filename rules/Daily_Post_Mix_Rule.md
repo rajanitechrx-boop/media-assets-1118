@@ -23,3 +23,10 @@
 - Weekdays: of the 5 posts, minimum 2 have Rajni's real photo (personal / family story style).
 - The other 3: trend posts for virality: TV series characters, new movie characters, whatever is trending or famous that week, with strong design elements.
 - Safety rules above still hold: our own look-alike drawn characters, trend named in text, no real actor faces or film stills.
+
+## Update 19 Dec 05:48 MYT (her words): design for the 2 Rajni-photo posts
+- Every day, at least 2 posts follow the proven black-bold design of the top posts (salary 45,000 phir bhi mahine ke, 28 Nov; aap kuch din aspatal mein ho, 5 Dec; mummy papa ke bank khate nominee; mummy ke paas 5 dabbe, 3 Dec; sone ke gehne ka bill, 8 Dec; school fees bima tyohar marammat, 11 Dec), but with Rajni's real face.
+- Look: black background, yellow + white text, Rajni's photo big and clear.
+- Photo option A: background removed softly, a slow melt/fade into black. Never a hard cut-out edge.
+- Photo option B: keep her original photo background, with a black gradient on top and bottom where the text sits (like the red gradient in the nominee post, but black).
+- Renderer: bbface.py (mode 'melt' = A, mode 'grad' = B). Clean cutouts for A: 02, 07, 08, 54, 57, 65, 84 (38 has leftover background). Close web photos work well for B.

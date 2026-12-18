@@ -119,3 +119,6 @@ Score = (likes + 3 x comments + 3 x saves + 4 x shares) per 1,000 views. Weeks a
 1. Buffer MCP list_posts (status sent, includeMetrics true, first 100); output is saved to a file, parse with python. Never click Buffer in a browser. 48h+ posts are final.
 2. Merge into Post_Log_sotechyy.csv; run digest.py on a copy with immature views blanked and off-plan/outlier rows removed.
 3. New Week entry on top, KEEP / STOP / TEST rewritten, Brief.md updated.
+
+## Design rule (Rajani, 19 Dec): black-bold + Rajni's face
+- At least 2 posts a day in the black-bold style of the top posts (black bg, yellow + white text) with Rajni's photo big and clear. Photo either melts softly into black (no hard cut-out edge) or keeps its own background with black gradients top and bottom. Details in Daily_Post_Mix_Rule.md.
